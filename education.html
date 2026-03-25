@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitySense | Education - Urban Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#8bceff",
+              "surface": "#f7f9fb",
+              "on-primary-container": "#799dd6",
+              "inverse-on-surface": "#eff1f3",
+              "secondary": "#006d36",
+              "on-primary-fixed": "#001b3c",
+              "on-tertiary-fixed-variant": "#004b6f",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#e6e8ea",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#00a5ed",
+              "primary-container": "#003366",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-dim": "#d8dadc",
+              "on-surface": "#191c1e",
+              "primary": "#001e40",
+              "outline-variant": "#c3c6d1",
+              "inverse-primary": "#a7c8ff",
+              "surface-container-low": "#f2f4f6",
+              "outline": "#737780",
+              "secondary-fixed-dim": "#66dd8b",
+              "surface-tint": "#3a5f94",
+              "on-tertiary-fixed": "#001e2f",
+              "on-secondary-fixed-variant": "#005227",
+              "on-secondary-container": "#00743a",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#83fba5",
+              "primary-fixed": "#d5e3ff",
+              "surface-bright": "#f7f9fb",
+              "on-background": "#191c1e",
+              "tertiary-container": "#003752",
+              "secondary-container": "#83fba5",
+              "tertiary-fixed": "#c9e6ff",
+              "surface-container-highest": "#e0e3e5",
+              "error": "#ba1a1a",
+              "tertiary": "#002133",
+              "on-surface-variant": "#43474f",
+              "on-secondary-fixed": "#00210c",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(201, 230, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #001E40 0%, #003366 100%);
+        }
+        .atmospheric-shadow {
+            box-shadow: 0 20px 40px rgba(0, 30, 64, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-slate-50 dark:bg-slate-900 shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-blue-100 font-headline">CitySense</div>
+<div class="hidden md:flex items-center gap-8 font-manrope tracking-tight font-bold text-sm">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="index.html">Planning</a>
+<a class="text-blue-900 dark:text-blue-200 border-b-2 border-blue-900 dark:border-blue-400 pb-1" href="education.html">Education</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="lifestyle.html">Lifestyle</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="safety.html">Safety</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="hotels.html">Hotels</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all text-blue-900 dark:text-blue-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all text-blue-900 dark:text-blue-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant/15" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGzAD57z3hRaCWHAWYrnuA6PeXI-fS9iVYPPJuiyyNOf_CUGMgU4c4pdOfUPrzoarVU6wPuL5cDTU0ndWUHPTXm43a_QcFaRqoUrGXKaG4o9PVV6Dup5FwVBI7ghxsnS23OGthzP0TvY0wAD-ms6I8qG0B2oaaSoOWD7i4VJOaAgIhvWzg-ktwNtGMX_W0XirDONJJ7UTbgxOZVmB0rTdCJvZoCbHAe2hZxpvvMRxhblyftIUJIkcbkFm1HRG8UegYOLDP5Dp6WmM"/>
+</div>
+</div>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative px-8 pt-16 pb-24 max-w-screen-2xl mx-auto grid grid-cols-12 gap-6 items-center">
+<div class="col-span-12 lg:col-span-7 pr-0 lg:pr-12">
+<span class="text-secondary font-bold tracking-widest uppercase text-xs mb-4 block">Cultural Heritage Module</span>
+<h1 class="font-headline text-5xl lg:text-7xl font-extrabold text-primary tracking-tighter leading-none mb-6">
+                    Discover the <br/>Hidden Pulse.
+                </h1>
+<p class="text-on-surface-variant text-lg max-w-xl mb-10 leading-relaxed">
+                    Uncover the narrative of the city through intelligent cartography. Merging historical depth with future-forward AR experiences and AI-driven insights.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="hero-gradient text-on-primary px-10 py-4 rounded-full font-bold text-sm tracking-wide atmospheric-shadow transition-transform active:scale-95">
+                        Start Exploration
+                    </button>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-10 py-4 rounded-full font-bold text-sm tracking-wide transition-transform active:scale-95">
+                        Browse Landmarks
+                    </button>
+</div>
+</div>
+<!-- AR Preview Window -->
+<div class="col-span-12 lg:col-span-5 relative">
+<div class="relative rounded-[2rem] overflow-hidden atmospheric-shadow aspect-[4/5] lg:aspect-square">
+<img alt="City landmark preview" class="w-full h-full object-cover" data-alt="Cinematic low angle shot of historic city clock tower" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgfvA9wPmNtVQ4GDeQv8WzsEE5O1TFLd_MqVeEt9JRvNttjF7CR7rSe2TzZLNZJ5sKFzMeSa7eU6hNHMljIikS9mygKBU8BEjogHGEaZkMP56lt2Y4OMp135YFRV5EuYbxDFYcVhJxGuKwdPIuhCHM7GFW0iBm9gCHcP56-ByZsdef7CofUNN19FjyCZClsLH3ztKFhocrzheh_IQ6c9ay4k6xnys_IxOAYdE8mxge9azWbLGprZdJJCUXNVtPy7mlF9Qo9Gomm_4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 glass-panel rounded-xl p-6 border border-white/20">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary text-sm mb-1">AI Insight: Indo-Saracenic Architecture</h4>
+<p id="ai-insight" class="text-primary/80 text-xs leading-snug">Loading localized historical insight...</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -top-6 -right-6 w-32 h-32 bg-surface-container-lowest rounded-2xl atmospheric-shadow p-4 flex flex-col items-center justify-center border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary">view_in_ar</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface uppercase tracking-tighter">AR Active</span>
+</div>
+</div>
+</section>
+
+<!-- Curated Landmarks -->
+<section class="bg-surface-container-low py-24">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Curated Landmarks</h2>
+<p class="text-on-surface-variant max-w-md mt-2">Intelligent deep-dives into the architecture that defines our urban identity.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-3 bg-surface-container-lowest rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-3 bg-surface-container-lowest rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-[800px] md:h-[600px]">
+<!-- Primary Feature Card -->
+<div class="md:col-span-2 md:row-span-2 rounded-[1.5rem] bg-surface-container-lowest overflow-hidden atmospheric-shadow group relative">
+<img alt="Modernist City Center" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4H8yNecvmBl4cLJRLVM79xFSybIFF6jjUlTxgK7gcFTd1fjLFM8iJ0b5haRWdxUI0qROWAoKha33-7cEgGMGkCAuEP3OjUDEOZ0GiROyUjOkNfVOIJoWOFuxYLvWbGr9hqCJj7BGdY-43DQrCb63QkyDulNVv7W-Dq9yOwK0kwhaKP_y0QscRGdPegzGwJwaBABqUYG2e1yyGHcQbFemYO8M-2gvNmntjLjJwKGu0M04nIVB9eiC3KcvlzZ1TAQRViV2LEbZn6JU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase mb-3 inline-block">Architecture Focus</span>
+<h3 id="card1-title" class="font-headline text-2xl font-bold text-white mb-2">Loading...</h3>
+<p id="card1-desc" class="text-white/70 text-sm max-w-sm">Fetching architectural overview from AI backend...</p>
+</div>
+</div>
+<!-- Secondary AI Widget -->
+<div class="md:col-span-1 rounded-[1.5rem] bg-surface-container-lowest p-6 atmospheric-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h4 class="font-headline font-bold text-primary">AI Sentiment Analysis</h4>
+<p id="sentiment-desc" class="text-on-surface-variant text-xs mt-2 leading-relaxed">Loading sentiment scores...</p>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden mt-4">
+<div id="sentiment-score-bar" class="h-full bg-secondary w-[0%]"></div>
+</div>
+</div>
+<!-- Cultural Detail Card -->
+<div class="md:col-span-1 rounded-[1.5rem] bg-primary relative overflow-hidden atmospheric-shadow">
+<div class="p-6 h-full flex flex-col justify-between relative z-10">
+<h4 class="text-white/60 text-[10px] font-bold uppercase tracking-widest">Cultural Insight</h4>
+<div>
+<h3 id="card2-title" class="font-headline text-lg font-bold text-white mb-2">...</h3>
+<p id="card2-desc" class="text-white/70 text-xs">...</p>
+</div>
+<button class="flex items-center gap-2 text-secondary-fixed text-sm font-bold">
+                                Listen <span class="material-symbols-outlined text-sm">play_circle</span>
+</button>
+</div>
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'wght' 200;">spatial_audio_off</span>
+</div>
+</div>
+<!-- Location Insight Grid Item -->
+<div class="md:col-span-2 rounded-[1.5rem] bg-surface-container-lowest p-6 atmospheric-shadow border border-outline-variant/10 flex items-center gap-6">
+<div class="w-1/3 h-full rounded-xl overflow-hidden">
+<img alt="Urban planning visual" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmMMPeEktD0Ehled22RxcMhw1b5O7VBtIL7hXTNa5QA868xEzmsSCKSx5VI9u1z1mhFjKMCyIn__jlg0_srCD-sQESp3mPBx6b2NgAwBz97dxYx2k1-MFkQXopXDvj1A_eNWrXoeXLUDwnLAqb3HsqCu-ddejikk06SeDz-sEBqhcSPTSj0zRaUGVwqIhEZoF0BhyHjMt9v7eEd22ptX9v2KrbLzlo5PKTLtNg-mCsl77NyukiomofPAGbYtoTWbKR2fZaQWtkGxc"/>
+</div>
+<div class="w-2/3">
+<h3 class="font-headline font-bold text-primary mb-2">Interactive Sustainability Atlas</h3>
+<p class="text-on-surface-variant text-sm mb-4">View how historical zones have adapted to modern green energy initiatives.</p>
+<a class="text-primary font-bold text-xs underline decoration-secondary decoration-2 underline-offset-4" href="#">Open Atlas</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Map Navigation -->
+<section class="py-24 max-w-screen-2xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-4 order-2 lg:order-1">
+<h2 class="font-headline text-4xl font-extrabold text-primary tracking-tight mb-6">Proximity Learning</h2>
+<p class="text-on-surface-variant leading-relaxed mb-8">Enable location services to receive real-time notifications about the landmarks you pass. Our AI cartographer creates a personalized learning journey based on your movements.</p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 p-4 bg-surface-container-lowest rounded-xl atmospheric-shadow">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div>
+<p class="font-bold text-primary text-sm">Geofenced Landmarks</p>
+<p class="text-on-surface-variant text-xs">Auto-trigger media descriptions as you walk.</p>
+</div>
+</li>
+<li class="flex items-start gap-3 p-4 bg-surface-container-lowest rounded-xl atmospheric-shadow">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div>
+<p class="font-bold text-primary text-sm">AR Wayfinding</p>
+<p class="text-on-surface-variant text-xs">Visual cues for historical significance through your lens.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-8 order-1 lg:order-2">
+<div class="relative rounded-[2rem] overflow-hidden bg-surface-container-high h-[500px] atmospheric-shadow">
+<!-- Map Placeholder -->
+<div class="absolute inset-0 grayscale contrast-125 opacity-40">
+<iframe class="w-full h-full object-cover" style="border:0;" src="https://maps.google.com/maps?q=28.6505,77.2303&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+</div>
+<div class="absolute top-1/4 left-1/3">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-secondary/20 rounded-full animate-ping"></div>
+<div class="relative w-6 h-6 bg-white rounded-full atmospheric-shadow flex items-center justify-center border-2 border-secondary pointer-events-none">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4">
+<div class="relative w-6 h-6 bg-white rounded-full atmospheric-shadow flex items-center justify-center border-2 border-primary pointer-events-none">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- Map Legend Overlay -->
+<div class="absolute top-8 right-8 glass-panel p-4 rounded-2xl border border-white/20 pointer-events-none">
+<h5 class="text-[10px] font-bold text-primary uppercase mb-3">Map Legend</h5>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-[10px] text-primary">Eco-Historical</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] text-primary">Modern Vitality</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-slate-200/15 dark:border-slate-800/15 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full max-w-screen-2xl mx-auto">
+<div class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-6 md:mb-0">CitySense</div>
+<div class="flex flex-wrap justify-center gap-8 mb-6 md:mb-0">
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Sustainability Report</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Urban Data API</a>
+</div>
+<div class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                © 2024 CitySense Urban Vitality. All rights reserved.
+            </div>
+</div>
+</footer>
+
+<script>
+  const S_URL = "https://zmcktgkbpfvrdfuqqgik.supabase.co";
+  const S_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptY2t0Z2ticGZ2cmRmdXFxZ2lrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNzQ5NjgsImV4cCI6MjA4OTY1MDk2OH0.eqFTQ2mJ7Cdkjpm51BEqNo-zbIE0rzBZz65sobBrfZw";
+  const headers = { 'apikey': S_KEY, 'Authorization': `Bearer ${S_KEY}` };
+
+  function fetchEducation() {
+      fetch(`${S_URL}/rest/v1/landmarks?select=*`, { headers })
+          .then(res => res.json())
+          .then(data => {
+              data.sort((a,b) => a.id - b.id);
+              if(data[0]) {
+                  let et1=document.getElementById('lm1-title'); if(et1) et1.innerText = data[0].name;
+                  let ef1=document.getElementById('lm1-focus'); if(ef1) ef1.innerText = data[0].focus;
+                  let ed1=document.getElementById('lm1-desc'); if(ed1) ed1.innerText = data[0].description;
+                  const score = Math.floor(Math.random() * (98 - 85 + 1)) + 85; 
+                  let vs=document.getElementById('val-score'); if(vs) vs.innerText = score + '%';
+              }
+              if(data[1]) {
+                  let et2=document.getElementById('lm2-title'); if(et2) et2.innerText = data[1].name;
+                  let ef2=document.getElementById('lm2-focus'); if(ef2) ef2.innerText = data[1].focus;
+                  let ed2=document.getElementById('lm2-desc'); if(ed2) ed2.innerText = data[1].description;
+              }
+              let aiEl = document.getElementById('ai-insight');
+              if(aiEl) aiEl.innerText = "Live mapping arrays fetched securely spanning the Cloud PostgreSQL REST API directly.";
+          });
+  }
+  fetchEducation();
+  setInterval(fetchEducation, 3000);
+</script>
+</body></html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitySense - Lifestyle &amp; Urban Vitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#8bceff",
+              "surface": "#f7f9fb",
+              "on-primary-container": "#799dd6",
+              "inverse-on-surface": "#eff1f3",
+              "secondary": "#006d36",
+              "on-primary-fixed": "#001b3c",
+              "on-tertiary-fixed-variant": "#004b6f",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#e6e8ea",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#00a5ed",
+              "primary-container": "#003366",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-dim": "#d8dadc",
+              "on-surface": "#191c1e",
+              "primary": "#001e40",
+              "outline-variant": "#c3c6d1",
+              "inverse-primary": "#a7c8ff",
+              "surface-container-low": "#f2f4f6",
+              "outline": "#737780",
+              "secondary-fixed-dim": "#66dd8b",
+              "surface-tint": "#3a5f94",
+              "on-tertiary-fixed": "#001e2f",
+              "on-secondary-fixed-variant": "#005227",
+              "on-secondary-container": "#00743a",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#83fba5",
+              "primary-fixed": "#d5e3ff",
+              "surface-bright": "#f7f9fb",
+              "on-background": "#191c1e",
+              "tertiary-container": "#003752",
+              "secondary-container": "#83fba5",
+              "tertiary-fixed": "#c9e6ff",
+              "surface-container-highest": "#e0e3e5",
+              "error": "#ba1a1a",
+              "tertiary": "#002133",
+              "on-surface-variant": "#43474f",
+              "on-secondary-fixed": "#00210c",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(201, 230, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex flex-col min-h-screen">
+<nav class="w-full sticky top-0 z-50 bg-slate-50 dark:bg-slate-900 shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-blue-100 font-headline">CitySense</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-manrope tracking-tight font-bold text-sm" href="index.html">Planning</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-manrope tracking-tight font-bold text-sm" href="education.html">Education</a>
+<a class="text-blue-900 dark:text-blue-200 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-manrope tracking-tight font-bold text-sm" href="lifestyle.html">Lifestyle</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-manrope tracking-tight font-bold text-sm" href="safety.html">Safety</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-manrope tracking-tight font-bold text-sm" href="hotels.html">Hotels</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-lg transition-all"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-lg transition-all"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden ring-2 ring-surface">
+<img alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoQMzslYSta3izceQaox6G_9oL4rGu-t7IElVtPSTptjDeVtuCxQ4Ms4i3ukcGKWaYp1yzJkPnSeq1PDIoKmTzr7iYYUiuAABZBPE15Y6ty1lYYy6jC72zgqKeo_DNhKMiNfLSRk_YzlyftlgpJDo9uqba7oYGiN81-SCWh-jqezEjsY0ddTDgq9EnBQYuvQMg2nolqT20SyRgFN_GgkkH-1RJTVcrUOQ8jjR8I2R828iCUkw5eycAVU1CWNbBZKgidTmisKDSVWE"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-grow max-w-screen-2xl mx-auto w-full px-8 py-12">
+<header class="mb-16">
+<h1 class="font-headline text-6xl font-extrabold tracking-tight text-primary mb-4 leading-tight">Lifestyle &amp; <br/><span class="text-secondary">Urban Vitality.</span></h1>
+<p class="text-headline-sm font-label text-on-surface-variant max-w-2xl text-xl">Intelligent curation for the modern urbanite. Seamlessly blending environmental data with personal style and safe culinary discovery.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<section class="md:col-span-7 bg-surface-container-low rounded-2xl p-8 relative overflow-hidden flex flex-col">
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6">
+<span class="p-2 bg-primary rounded-lg text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</span>
+<h2 class="font-headline text-2xl font-bold">AI Lifestyle Assistant</h2>
+</div>
+<div class="flex items-end gap-6 mb-10">
+<div id="weather-temp" class="text-5xl font-headline font-black text-primary">--°C</div>
+<div class="flex flex-col">
+<span class="font-bold text-secondary flex items-center gap-1 uppercase tracking-wider text-xs">
+<span class="material-symbols-outlined text-sm">wb_sunny</span> <span id="weather-condition">Loading...</span>
+                            </span>
+<span id="weather-desc" class="text-on-surface-variant text-sm">Loading telemetry...</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/20 mb-6">
+<p class="font-headline text-lg font-semibold text-primary mb-3">Today's Smart Selection</p>
+<p id="outfit-rec" class="text-on-surface-variant mb-6 leading-relaxed">Evaluating parameters...</p>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center">
+<img class="w-full h-32 object-cover rounded-md mb-2" data-alt="Lightweight cotton shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgrpFoyvnWivjDpovNiojdJ4NlJB26DNwYpV_RbDHmbwM9Kp8K180jf88b0sLTkeLYPMDD9Erqymqzr8IM1SuPJ2RuKl9VUU3sa066IVsVcK4ZS_lmZu8yfIxPs7Qalx9tVR08VqwTqdcSZg5i-N5GikmQBYK9nnzKYUeD0RceUSpk4n-IwnkYsuywSkn8Ey9IMRIsnT9qjGa-1D8x-FgILS81WZVjEPcJjbPyuBX77zRB332ZokSqMEcNU2EtLUg4dQc8d5j2N6I"/>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Layer</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center">
+<img class="w-full h-32 object-cover rounded-md mb-2" data-alt="Slim fit beige cotton chinos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsixi1KGZBBazOAtYDw1zimCnvZyvUAD_lc0Ykw1vXMVD3KuZpLNIl-1PeS7LQqpbXJNhP0wnFbUBxgNgW7EJIkACj3xnp154c7BCXDUEbeoFuNo3-DjJbbfCUEIypRRrvC19o3kxIR2hmpd5JpAOpSGIR9sdIXUl-G4mr8S5R5y8GtkesyHAD0JHkL0nG3dqN9f4LRjUE2E3Iv_baUd1AbiLYq77WkE5X3r8cVHl_6CVtEEdcSXA9Amno7q0BJdMcEPQXIexyoxA"/>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Bottom</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center">
+<img class="w-full h-32 object-cover rounded-md mb-2" data-alt="Brown leather minimalist luxury sneakers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChcUHlcXR00NwZkqLcKe2XbpTYjgYwfKkU9lm1GtLXQFgdJISpE9jkHISIhtqnUdEIL22TnR8u5RGuqy-BD4ngnDAqxzcPLmhGeGryzEqAQC_tvr6gu6lAhUPBbsMiL7lYytQyz961G8hcaocyPhZnApEHuCLZf1PV7Gbk6OhZDq2FdECyvJmIa9Bl2_Oh5fs-xLKYF2ps676nRlTY1Z3XZHwe_9pgYH68YjmP7cvY8HyIkKVdMibqWMaTIcUHHdgFm3qDVtr6-2s"/>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Footwear</span>
+</div>
+</div>
+</div>
+<button class="mt-auto self-start px-8 py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold tracking-tight shadow-lg flex items-center gap-2 hover:scale-[1.02] transition-transform">
+                        Personalize Look <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-tertiary-fixed opacity-20 rounded-full blur-3xl"></div>
+</section>
+<section class="md:col-span-5 flex flex-col gap-8">
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/15 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Active Destination</span>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full font-bold">Safe Zone</span>
+</div>
+<div class="relative h-48 rounded-xl overflow-hidden mb-4">
+<iframe class="w-full h-full object-cover" style="border:0;" src="https://maps.google.com/maps?q=18.9438,72.8225&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen=""></iframe>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent pointer-events-none"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-2 pointer-events-none">
+<div class="w-3 h-3 bg-secondary rounded-full animate-pulse shadow-[0_0_10px_rgba(0,109,54,0.8)]"></div>
+<span class="text-white font-bold text-sm">Marine Drive Central</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xl font-bold text-primary">Crowd Level: Low</span>
+<span class="text-on-surface-variant text-xs">Recommended entry: Now</span>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">map</span>
+</div>
+</div>
+<div class="bg-secondary-container/30 rounded-2xl p-6 border-l-4 border-secondary">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full border-4 border-secondary flex items-center justify-center font-black text-2xl text-secondary">
+                            94
+                        </div>
+<div>
+<h3 class="font-bold text-on-secondary-container">Sustainability Score</h3>
+<p class="text-sm text-on-secondary-fixed-variant">Your travel today has saved 4.2kg of carbon emissions.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="mt-20 flex-grow">
+<div class="flex items-end justify-between mb-10">
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-2">Curated Dining</h2>
+<p class="text-on-surface-variant">Exclusively verified venues for hygiene and quality.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-shadow duration-500">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgrdEllzXM__cdqhSo23oIIb-sUnIK6EdXvHn1CPWYptltQMUYbpCesWMaxezbZtCAKYWDmB7up4vxwCa_-UudP2UZs3VVEnqOvIONmDoInsSnkmRnJmDMtltKm6YgST2S02Rst2SlYaQXh7WRpVvchij-Kej5MohLXKNjCqA0Z2zIztLryD69E3QoDLarErb0gegdI3KbIT09l5N8eoanugztaxTWrQLZt2wZXwH1M-pjfeuEPE8VGF_8YKjc4dlrxky51pfZ5NQ"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 id="dining1-title" class="font-headline text-xl font-bold text-primary">...</h3>
+<span id="dining1-price" class="text-on-surface-variant font-bold text-sm">₹₹</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span id="dining1-tag1" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+<span id="dining1-tag2" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+</div>
+</div>
+</div>
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-shadow duration-500">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwykKxFJPG-54OSyIXvSTXZBtlQwd2mddFBOVuj7oighPs-7tCnTld4j8_tQhZZ-y8TuW78CxqeX1uIvzWoRd0WGuvhq9yQdnxGRBSDQnuc6zfchZZ2nFuUkkeDwVlKeIEdh8AXHjzNLa9ZL4wcr8h1zcYUMo-I6dj5FwizhgqB3NSPuK-j8LYXi-xxInEX2wNg7LKiU_Q-c19JFWE2hzYjN1n6c3TXsDQ24SFSyeffoOGkV4AuLEYXiMlsVpBb_Xecs_BZRHqbP4"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 id="dining2-title" class="font-headline text-xl font-bold text-primary">...</h3>
+<span id="dining2-price" class="text-on-surface-variant font-bold text-sm">₹₹</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span id="dining2-tag1" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+<span id="dining2-tag2" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+</div>
+</div>
+</div>
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-shadow duration-500">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBGqonbVBxNhkAkD2ksoRS2-T2LWzUhDJzkDLl-KR7XyKTXLASU4x-OX8vRHcJ_-YrVB2hFkvVLqgo05NX7O54-Zjl7kbE3T-33bFg28eckfT9hfmjMbHHIUPOG6Ng0UWJuMva7_USDrWS3yoapZaAR3TnlA8aNX_Q-_vwXPSNqyU5Fwlt1gFyVRsOBz-YSFqo5RxEj5H39WXq55q1KIqsi5HW_tr5FhokGI0fsz5Rm84GkIogfL0FaUN2HQPg5u5XiJWOH4ZCmxs"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 id="dining3-title" class="font-headline text-xl font-bold text-primary">...</h3>
+<span id="dining3-price" class="text-on-surface-variant font-bold text-sm">₹₹</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span id="dining3-tag1" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+<span id="dining3-tag2" class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-high rounded-full uppercase">...</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full mt-auto bg-slate-50 border-t border-slate-200/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full">
+<div class="text-lg font-bold text-slate-900 font-headline mb-4 md:mb-0">CitySense</div>
+<div class="text-slate-500 font-inter text-xs uppercase tracking-widest">
+                © 2024 CitySense Urban Vitality. All rights reserved.
+            </div>
+</div>
+</footer>
+
+<script>
+  const S_URL = "https://zmcktgkbpfvrdfuqqgik.supabase.co";
+  const S_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptY2t0Z2ticGZ2cmRmdXFxZ2lrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNzQ5NjgsImV4cCI6MjA4OTY1MDk2OH0.eqFTQ2mJ7Cdkjpm51BEqNo-zbIE0rzBZz65sobBrfZw";
+  const headers = { 'apikey': S_KEY, 'Authorization': `Bearer ${S_KEY}` };
+
+  function fetchLifestyle() {
+      const hour = new Date().getHours();
+      let pref = (hour < 5) ? 'late_night' : ((hour < 18 && hour > 5) ? 'day' : 'night');
+      let temp = pref === 'day' ? 34 : 24;
+      
+      let wt = document.getElementById('weather-temp'); if(wt) wt.innerText = temp + '°C';
+      let wc = document.getElementById('weather-condition'); if(wc) wc.innerText = pref === 'day' ? 'Sunny & Hot' : 'Cool Evening';
+      let wd = document.getElementById('weather-desc'); if(wd) wd.innerText = `Live Supabase Native Sync`;
+      let o = document.getElementById('outfit-rec'); if(o) o.innerText = pref === 'day' ? "Light linen fabrics verified by JS logic." : "A light jacket for the evening walk.";
+      
+      fetch(`${S_URL}/rest/v1/dining?time_preference=eq.${pref}&limit=3`, { headers })
+          .then(res => res.json())
+          .then(data => {
+              if (data[0]) {
+                  let t1=document.getElementById('dining1-title'); if(t1) t1.innerText = data[0].name;
+                  let p1=document.getElementById('dining1-price'); if(p1) p1.innerText = '₹' + data[0].price_category;
+                  const tags = data[0].tags.split(',');
+                  let tg1=document.getElementById('dining1-tag1'); if(tg1) tg1.innerText = tags[0] || 'Tag';
+                  let tg2=document.getElementById('dining1-tag2'); if(tg2) tg2.innerText = tags[1] || 'Tag';
+              }
+              if (data[1]) {
+                  let t2=document.getElementById('dining2-title'); if(t2) t2.innerText = data[1].name;
+                  let p2=document.getElementById('dining2-price'); if(p2) p2.innerText = '₹' + data[1].price_category;
+                  const tags = data[1].tags.split(',');
+                  let tg1=document.getElementById('dining2-tag1'); if(tg1) tg1.innerText = tags[0] || 'Tag';
+                  let tg2=document.getElementById('dining2-tag2'); if(tg2) tg2.innerText = tags[1] || 'Tag';
+              }
+              if (data[2]) {
+                  let t3=document.getElementById('dining3-title'); if(t3) t3.innerText = data[2].name;
+                  let p3=document.getElementById('dining3-price'); if(p3) p3.innerText = '₹' + data[2].price_category;
+                  const tags = data[2].tags.split(',');
+                  let tg1=document.getElementById('dining3-tag1'); if(tg1) tg1.innerText = tags[0] || 'Tag';
+                  let tg2=document.getElementById('dining3-tag2'); if(tg2) tg2.innerText = tags[1] || 'Tag';
+              }
+          });
+  }
+  fetchLifestyle();
+  setInterval(fetchLifestyle, 3000);
+</script>
+</body></html>

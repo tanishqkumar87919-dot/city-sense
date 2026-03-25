@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hotels - CitySense Urban Vitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#8bceff",
+                        "surface": "#f7f9fb",
+                        "on-primary-container": "#799dd6",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#006d36",
+                        "on-primary-fixed": "#001b3c",
+                        "on-tertiary-fixed-variant": "#004b6f",
+                        "surface-container": "#eceef0",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#00a5ed",
+                        "primary-container": "#003366",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "primary": "#001e40",
+                        "outline-variant": "#c3c6d1",
+                        "inverse-primary": "#a7c8ff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#737780",
+                        "secondary-fixed-dim": "#66dd8b",
+                        "surface-tint": "#3a5f94",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-secondary-fixed-variant": "#005227",
+                        "on-secondary-container": "#00743a",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#83fba5",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-bright": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "tertiary-container": "#003352",
+                        "secondary-container": "#83fba5",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "tertiary": "#002133",
+                        "on-surface-variant": "#43474f",
+                        "on-secondary-fixed": "#00210c",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<header class="w-full sticky top-0 z-50 bg-slate-50 dark:bg-slate-900 shadow-sm dark:shadow-none">
+<nav class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-blue-100">CitySense</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 hover:text-blue-700 transition-colors" href="index.html">Planning</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 hover:text-blue-700 transition-colors" href="education.html">Education</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 hover:text-blue-700 transition-colors" href="lifestyle.html">Lifestyle</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 hover:text-blue-700 transition-colors" href="safety.html">Safety</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-blue-900 border-b-2 border-blue-900 pb-1" href="hotels.html">Hotels</a>
+</div>
+</nav>
+</header>
+<main class="max-w-screen-2xl mx-auto px-8 py-12">
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+<div class="lg:col-span-8 flex flex-col justify-center">
+<span class="text-secondary font-semibold tracking-wider uppercase text-xs mb-4">Intelligent Urban Lodging</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-primary tracking-tight leading-[1.1] mb-6">
+                    Stay where the <br/><span class="text-on-primary-container">city pulse</span> meets comfort.
+                </h1>
+<p class="text-on-surface-variant text-lg max-w-xl mb-8 leading-relaxed">
+                    Data-driven hotel recommendations optimized for sustainability, safety scores, and local urban vitality.
+                </p>
+</div>
+<div class="lg:col-span-4">
+<div class="p-8 rounded-2xl shadow-2xl border border-white/20" style="background: rgba(201, 230, 255, 0.6); backdrop-filter: blur(12px);">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-weight="fill">auto_awesome</span>
+<h3 class="font-headline text-xl font-bold text-primary">CitySense Insights</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-white/40 p-4 rounded-xl">
+<p id="hotel-insight" class="text-sm font-medium text-primary-container leading-snug">
+                                Loading AI Area Analysis...
+                            </p>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant font-bold uppercase tracking-widest pt-2">
+<span>Area Safety Average</span>
+<span class="text-secondary">9.4/10</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[94%] h-full bg-secondary"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Filter Buttons API Triggers -->
+<div class="bg-surface-container-low p-6 rounded-2xl mb-12 flex flex-col md:flex-row gap-6 items-end">
+<div class="flex-1 space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Price Range</label>
+<div class="flex gap-2">
+<button onclick="fetchHotels(10000)" class="bg-surface-container-lowest px-6 py-3 rounded-xl border border-outline-variant/15 text-sm font-semibold hover:bg-primary hover:text-on-primary transition-all">₹</button>
+<button onclick="fetchHotels()" class="bg-primary text-on-primary px-6 py-3 rounded-xl border border-outline-variant/15 text-sm font-semibold transition-all">All</button>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Special Filters</label>
+<button onclick="fetchHotels(null, true)" class="flex items-center gap-2 bg-secondary-fixed/30 text-on-secondary-fixed-variant px-4 py-3 rounded-xl text-sm font-bold">
+<span class="material-symbols-outlined text-lg">eco</span>
+                        Green Only
+                    </button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-24">
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="h-80 overflow-hidden">
+<img alt="Luxury Sustainable Hotel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXeMEUAROT8TF61o3KKkWkrQqYvtzq5IQVCPHv5kQcCdt1kanNVDPPiCaF1_aWMbCS-Fn_wcSBsaYgxUamjQOL8DtcuYGb1VtRpzn7XbiSujT8iMtTeg99pU1Oybq54BjPBfgeoF7DqiIBKhWCXeYMgdof4W1IoFhNkPZOjxU2zRCYGJyoMe1xKfy9JxeW_j10dEC6_yLOUC-UWWXPlGkBTTL62XZ1zGYiv8Ln3R8z9vX29h235APIze72EdgSXKztII9YwLrO76Q"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span id="hotel1-eco" class="bg-secondary text-on-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-2 inline-block">Green Certified</span>
+<h2 id="hotel1-title" class="font-headline text-2xl font-bold text-primary">Loading...</h2>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface-variant block uppercase">Safety Score</span>
+<span id="hotel1-safety" class="text-xl font-black text-secondary">...</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<span class="text-2xl font-black text-primary"><span id="hotel1-price">...</span><span class="text-sm font-medium text-on-surface-variant">/night</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary text-on-tertiary text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Best Value</span>
+</div>
+<h3 id="hotel2-title" class="font-headline text-lg font-bold text-primary mb-2">Loading...</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Safety</span>
+<span id="hotel2-safety" class="font-bold">...</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-lg font-bold text-primary"><span id="hotel2-price">...</span><span class="text-xs">/nt</span></span>
+</div>
+</div>
+<div class="bg-primary p-6 rounded-2xl flex flex-col justify-between text-on-primary overflow-hidden relative">
+<h3 class="font-headline text-xl font-bold mb-2">Nearby Stays</h3>
+<div class="h-24 w-full bg-slate-800 rounded-xl mt-4 opacity-50 relative overflow-hidden">
+<iframe class="w-full h-full object-cover" style="border:0;" src="https://maps.google.com/maps?q=28.5521,77.1222&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen=""></iframe>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/5">
+<div class="h-32 mb-4 rounded-xl overflow-hidden">
+<img alt="Boutique Hotel" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuUYDaeAp12lsK63Xeo4aesF1xkAy1sUlr9AZlHF1UZZAJdX6NDgKJQW05SuxoKDHT1VHKD7YOC28CsfLBr1_bMIlQINHhdVR-EV91rErV5sk7Z3QdmX1hWcouzrYPp29keGkgK6zbuxt-klSxWUO5Ru7ZcSxQUpUzns4UjFt9lNpOZKsk7SqX0bk-aeL6HCLUUJvQJ-r3J2VeNCUXR2dWJe8jSq0zBO8wpbCZtiFNCnOzRsKrojyOnOxTtR726bY33bgovhJPtqo"/>
+</div>
+<h3 id="hotel3-title" class="font-headline text-lg font-bold text-primary mb-1">...</h3>
+<p id="hotel3-district" class="text-xs text-on-surface-variant font-bold uppercase mb-4 tracking-widest">...</p>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant font-medium">Safety Score</span>
+<span id="hotel3-safety" class="text-sm font-bold text-primary">...</span>
+</div>
+<span class="text-lg font-bold text-primary"><span id="hotel3-price">...</span><span class="text-xs font-normal">/nt</span></span>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full mt-auto bg-slate-50 border-t border-slate-200/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full max-w-screen-2xl mx-auto">
+<div class="text-lg font-bold text-slate-900 mb-4 md:mb-0">CitySense</div>
+<div class="font-inter text-xs uppercase tracking-widest text-slate-500">
+                © 2024 CitySense Urban Vitality. All rights reserved.
+            </div>
+</div>
+</footer>
+
+<script>
+  const S_URL = "https://zmcktgkbpfvrdfuqqgik.supabase.co";
+  const S_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptY2t0Z2ticGZ2cmRmdXFxZ2lrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNzQ5NjgsImV4cCI6MjA4OTY1MDk2OH0.eqFTQ2mJ7Cdkjpm51BEqNo-zbIE0rzBZz65sobBrfZw";
+  const headers = { 'apikey': S_KEY, 'Authorization': `Bearer ${S_KEY}` };
+
+  function fetchHotels(priceLimit = null, ecoOnly = false) {
+    let url = `${S_URL}/rest/v1/hotels?select=*`;
+    if (priceLimit) url += `&base_price=lt.${priceLimit}`;
+    if (ecoOnly) url += `&eco=eq.true`;
+
+    fetch(url, { headers })
+      .then(res => res.json())
+      .then(data => {
+        const hour = new Date().getHours();
+        let surge = 1.0;
+        let insight = "Standard occupancy levels mapped directly from Supabase Cloud.";
+        if (hour < 5) { surge = 0.7; insight = "Late night discounts active from Supabase."; }
+        else if (hour >= 17 && hour <= 19) { surge = 1.2; insight = "High demand peak hours tracked via Postgres."; }
+
+        if(data[0]) {
+            // Safety checks for text mutations
+            let t1 = document.getElementById('hotel1-title'); if(t1) t1.innerText = data[0].name;
+            let p1 = document.getElementById('hotel1-price'); if(p1) p1.innerText = '₹' + Math.ceil(data[0].base_price * surge).toLocaleString();
+            let s1 = document.getElementById('hotel1-safety'); if(s1) s1.innerText = data[0].base_safety.toFixed(1);
+            let e1 = document.getElementById('hotel1-eco'); if(e1) e1.style.display = data[0].eco ? 'inline-block' : 'none';
+        }
+        if(data[1]) {
+            let t2 = document.getElementById('hotel2-title'); if(t2) t2.innerText = data[1].name;
+            let p2 = document.getElementById('hotel2-price'); if(p2) p2.innerText = '₹' + Math.ceil(data[1].base_price * surge).toLocaleString();
+            let s2 = document.getElementById('hotel2-safety'); if(s2) s2.innerText = data[1].base_safety.toFixed(1) + '/10';
+        }
+        if(data[2]) {
+            let t3 = document.getElementById('hotel3-title'); if(t3) t3.innerText = data[2].name;
+            let p3 = document.getElementById('hotel3-price'); if(p3) p3.innerText = '₹' + Math.ceil(data[2].base_price * surge).toLocaleString();
+            let s3 = document.getElementById('hotel3-safety'); if(s3) s3.innerText = data[2].base_safety.toFixed(1);
+            let d3 = document.getElementById('hotel3-district'); if(d3) d3.innerText = data[2].district;
+        }
+        let el = document.getElementById('hotel-insight');
+        if (el) el.innerText = insight;
+      });
+  }
+  fetchHotels();
+  setInterval(() => fetchHotels(), 2500);
+</script>
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitySense - Safety Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#8bceff",
+              "surface": "#f7f9fb",
+              "on-primary-container": "#799dd6",
+              "inverse-on-surface": "#eff1f3",
+              "secondary": "#006d36",
+              "on-primary-fixed": "#001b3c",
+              "on-tertiary-fixed-variant": "#004b6f",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#e6e8ea",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#00a5ed",
+              "primary-container": "#003366",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-dim": "#d8dadc",
+              "on-surface": "#191c1e",
+              "primary": "#001e40",
+              "outline-variant": "#c3c6d1",
+              "inverse-primary": "#a7c8ff",
+              "surface-container-low": "#f2f4f6",
+              "outline": "#737780",
+              "secondary-fixed-dim": "#66dd8b",
+              "surface-tint": "#3a5f94",
+              "on-tertiary-fixed": "#001e2f",
+              "on-secondary-fixed-variant": "#005227",
+              "on-secondary-container": "#00743a",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#83fba5",
+              "primary-fixed": "#d5e3ff",
+              "surface-bright": "#f7f9fb",
+              "on-background": "#191c1e",
+              "tertiary-container": "#003752",
+              "secondary-container": "#83fba5",
+              "tertiary-fixed": "#c9e6ff",
+              "surface-container-highest": "#e0e3e5",
+              "error": "#ba1a1a",
+              "tertiary": "#002133",
+              "on-surface-variant": "#43474f",
+              "on-secondary-fixed": "#00210c",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .atmospheric-shadow {
+            box-shadow: 0 20px 40px rgba(0, 30, 64, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<header class="w-full sticky top-0 z-50 bg-slate-50 dark:bg-slate-900 shadow-sm dark:shadow-none">
+<nav class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-blue-100 font-headline">CitySense</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="index.html">Planning</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="education.html">Education</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="lifestyle.html">Lifestyle</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-blue-900 dark:text-blue-200 border-b-2 border-blue-900 dark:border-blue-400 pb-1" href="safety.html">Safety</a>
+<a class="font-manrope tracking-tight font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="hotels.html">Hotels</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all text-blue-900 dark:text-blue-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all text-blue-900 dark:text-blue-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO4fwNV4SeuqIPMQXejov24G75mLHdL-H6ZOYkxURIkFxA90Dun9nOeAPMH1b0tzIW8uGiFJxclnw-GmuDRjke3Z2MjwPvq0GxXe-sF4k-rw312rWSm94g9Cwzszw6GL4juhUq47h8aS2sO0_yJxpqmhXw4uxIdvcIVMbA_TEqPklCBenV17di99CwA1uuXpsF3CIApGf2oreO1T9ajQKdDIluouoeguEr2GFQjDs1k08jsWm_p19OqCK4U-EbyJgyry5fcH3RwzY"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-screen-2xl mx-auto px-8 py-12">
+<section class="mb-12">
+<h1 class="font-headline text-5xl font-extrabold tracking-tight text-primary mb-4">Safety Intelligence</h1>
+<p class="text-on-surface-variant max-w-2xl text-lg">Real-time urban security monitoring, patrol deployments, and localized safety guidelines for intelligent navigation.</p>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-8 relative rounded-xl overflow-hidden atmospheric-shadow h-[650px] bg-surface-container">
+<iframe class="absolute inset-0 grayscale opacity-80 w-full h-full" style="border:0;" src="https://maps.google.com/maps?q=12.9784,77.6408&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen=""></iframe>
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/3 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-1/4 right-1/4 w-48 h-48 bg-error/5 rounded-full blur-3xl"></div>
+</div>
+<div class="absolute top-6 left-6 flex flex-col gap-4">
+<div id="live-patrols-badge" class="glass-panel p-4 rounded-xl atmospheric-shadow flex items-center gap-3">
+<div class="w-3 h-3 bg-secondary rounded-full animate-pulse"></div>
+<span class="text-sm font-bold text-primary">Live Patrols Active</span>
+</div>
+</div>
+<div class="absolute top-6 right-6 flex flex-col gap-3">
+<button class="glass-panel p-3 rounded-lg text-primary hover:bg-white transition-colors">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<button class="glass-panel p-3 rounded-lg text-primary hover:bg-white transition-colors">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-md px-6 pointer-events-auto">
+<div class="glass-panel p-6 rounded-xl atmospheric-shadow border border-white/20">
+<div class="flex items-center justify-between gap-6">
+<div class="flex-1">
+<h3 class="text-lg font-bold text-primary">Emergency Response</h3>
+<p class="text-xs text-on-surface-variant">Tap and hold to broadcast your location to local authorities.</p>
+</div>
+<button class="w-16 h-16 bg-error rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">sos</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-8">
+<div class="bg-surface-container-lowest rounded-xl p-6 atmospheric-shadow">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline font-bold text-xl text-primary">Safety Metrics</h2>
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+<span class="text-sm font-medium">Smart Surveillance</span>
+</div>
+<span id="metrics-surveillance" class="text-xs font-bold px-2 py-1 bg-secondary-container text-on-secondary-container rounded-full uppercase">...</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">shield</span>
+<span class="text-sm font-medium">Patrol Frequency</span>
+</div>
+<span id="metrics-patrol" class="text-xs font-bold px-2 py-1 bg-surface-container-highest text-on-surface rounded-full uppercase">...</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lightbulb</span>
+<span class="text-sm font-medium">Night Lighting</span>
+</div>
+<span id="metrics-lighting" class="text-xs font-bold px-2 py-1 bg-secondary-container text-on-secondary-container rounded-full uppercase">...</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-headline font-bold text-lg text-primary mb-4">Direct Response</h3>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-4 bg-white rounded-lg hover:shadow-sm transition-all group" href="tel:112">
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider font-bold">Police &amp; EMS</span>
+<span class="text-lg font-bold text-primary tracking-widest">1-1-2</span>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">call</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-white rounded-lg hover:shadow-sm transition-all group" href="tel:100">
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider font-bold">Urban Assistance</span>
+<span class="text-lg font-bold text-primary tracking-widest">1-0-0</span>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">call</span>
+</a>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-tertiary-fixed/20">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h4 class="font-headline font-bold text-on-tertiary-container">AI Recommendation</h4>
+</div>
+<p id="ai-recommendation" class="text-sm leading-relaxed text-on-surface-variant">Processing security feeds...</p>
+</div>
+</div>
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
+<div class="bg-white p-8 rounded-xl atmospheric-shadow border-t-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-4">gavel</span>
+<h3 class="font-headline font-bold text-xl mb-2">Transit Laws</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Mandatory high-visibility gear for nighttime cycling. Strict zero-tolerance for e-scooters on pedestrian-only promenades.</p>
+</div>
+<div class="bg-white p-8 rounded-xl atmospheric-shadow border-t-4 border-secondary">
+<span class="material-symbols-outlined text-secondary mb-4">eco</span>
+<h3 class="font-headline font-bold text-xl mb-2">Park Safety</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Central parks are monitored by drone patrols after sunset. Designated 'Green Lanes' are safest for nighttime walking.</p>
+</div>
+<div class="bg-white p-8 rounded-xl atmospheric-shadow border-t-4 border-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-tertiary-container mb-4">groups</span>
+<h3 class="font-headline font-bold text-xl mb-2">Public Gatherings</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Permits required for groups over 20 in public plazas. Reporting system available for noise and congestion updates.</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full mt-auto bg-slate-50 dark:bg-slate-950 border-t border-slate-200/15 dark:border-slate-800/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full max-w-screen-2xl mx-auto">
+<div class="text-lg font-bold text-slate-900 dark:text-slate-100 font-headline mb-4 md:mb-0">CitySense</div>
+<div class="flex flex-wrap justify-center gap-6 mb-4 md:mb-0">
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Sustainability Report</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition-colors" href="#">Urban Data API</a>
+</div>
+<div class="font-inter text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                © 2024 CitySense Urban Vitality. All rights reserved.
+            </div>
+</div>        
+</footer>
+
+<script>
+  function fetchSafety() {
+      const hour = new Date().getHours();
+      const isNight = hour < 6 || hour >= 18;
+      
+      let s = document.getElementById('metrics-surveillance'); if(s) s.innerText = isNight ? "Infrared Active" : "Standard Optical";
+      let p = document.getElementById('metrics-patrol'); if(p) p.innerText = isNight ? "7 min" : "15 min";
+      let l = document.getElementById('metrics-lighting'); if(l) l.innerText = isNight ? "Maximum Output" : "Energy Saver";
+      let a = document.getElementById('ai-recommendation'); if(a) a.innerText = isNight ? "Night parameters enabled natively." : "Daytime parameters operating on JS client logic.";
+      
+      const badge = document.getElementById('live-patrols-badge');
+      if (badge) badge.style.display = 'flex';
+  }
+  fetchSafety();
+  setInterval(fetchSafety, 3000);
+</script>
+</body></html>

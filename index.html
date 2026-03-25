@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitySense | Planning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<!-- Leaflet.js Mapping Library for Live Interaction -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#8bceff",
+              "surface": "#f7f9fb",
+              "on-primary-container": "#799dd6",
+              "inverse-on-surface": "#eff1f3",
+              "secondary": "#006d36",
+              "on-primary-fixed": "#001b3c",
+              "on-tertiary-fixed-variant": "#004b6f",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#e6e8ea",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#00a5ed",
+              "primary-container": "#003366",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-dim": "#d8dadc",
+              "on-surface": "#191c1e",
+              "primary": "#001e40",
+              "outline-variant": "#c3c6d1",
+              "inverse-primary": "#a7c8ff",
+              "surface-container-low": "#f2f4f6",
+              "outline": "#737780",
+              "secondary-fixed-dim": "#66dd8b",
+              "surface-tint": "#3a5f94",
+              "on-tertiary-fixed": "#001e2f",
+              "on-secondary-fixed-variant": "#005227",
+              "on-secondary-container": "#00743a",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#83fba5",
+              "primary-fixed": "#d5e3ff",
+              "surface-bright": "#f7f9fb",
+              "on-background": "#191c1e",
+              "tertiary-container": "#003752",
+              "secondary-container": "#83fba5",
+              "tertiary-fixed": "#c9e6ff",
+              "surface-container-highest": "#e0e3e5",
+              "error": "#ba1a1a",
+              "tertiary": "#002133",
+              "on-surface-variant": "#43474f",
+              "on-secondary-fixed": "#00210c",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(242, 244, 246, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Overrides to map pane styles to prevent UI overlaps */
+        .leaflet-control-container { display: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<header class="w-full sticky top-0 z-50 bg-slate-50 shadow-sm relative z-50">
+<div class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-black tracking-tighter text-blue-900">CitySense</span>
+<nav class="hidden md:flex items-center gap-6 font-manrope tracking-tight font-bold text-sm">
+<a class="text-blue-900 border-b-2 border-blue-900 pb-1" href="index.html">Planning</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="education.html">Education</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="lifestyle.html">Lifestyle</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="safety.html">Safety</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="hotels.html">Hotels</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-200/50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-blue-900" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-200/50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-blue-900" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col md:flex-row h-[calc(100vh-72px)] overflow-hidden">
+<aside class="w-full md:w-[400px] bg-surface-container-low overflow-y-auto no-scrollbar flex flex-col p-6 gap-6 relative z-10 shrink-0 shadow-xl">
+<div class="space-y-2">
+<h1 class="text-display-lg font-headline font-extrabold text-primary tracking-tight leading-tight">Live Tracker</h1>
+<p class="text-on-surface-variant text-sm">Real-time symmetric mapping &amp; dynamic fleet location visualization.</p>
+</div>
+<div class="glass-panel rounded-2xl p-5 border border-outline-variant/15 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-headline font-bold text-primary">AI Fraud Guard</h3>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Active</span>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-xl space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-xs font-label text-on-surface-variant">Validation Score</span>
+<span id="val-score" class="text-sm font-bold text-secondary">Loading...</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full w-[98%]"></div>
+</div>
+<p id="anomalies-text" class="text-xs text-on-surface-variant italic leading-relaxed">Loading verification status...</p>
+</div>
+</div>
+<div class="space-y-4 relative z-50">
+<div class="relative">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full border-2 border-primary"></div>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary-container text-sm font-medium shadow-sm" type="text" value="Bandra Kurla Complex"/>
+</div>
+<div class="relative">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-secondary"></div>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary-container text-sm font-medium shadow-sm" placeholder="Set destination..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="groups">groups</span>
+<div id="crowd-density" class="text-2xl font-black text-primary">...</div>
+<div class="text-[10px] uppercase font-bold tracking-tighter text-on-surface-variant">Crowd Density</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-2">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="eco" style="font-variation-settings: 'FILL' 1;">eco</span>
+<div id="co2-impact" class="text-2xl font-black text-primary">...</div>
+<div class="text-[10px] uppercase font-bold tracking-tighter text-on-surface-variant">CO2 Impact</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-4 rounded-full font-headline font-bold text-sm shadow-xl flex items-center justify-center gap-2 group mt-auto">
+                Optimize Route
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</aside>
+
+<section class="flex-grow relative bg-surface-container-high z-0">
+<div class="absolute inset-0 w-full h-full z-0">
+<!-- Leaflet Map Mount Point -->
+<div id="leaflet-map" class="absolute inset-0 w-full h-full" style="z-index: 10;"></div>
+
+<!-- UI Overlays (z-20) -->
+<div class="absolute inset-0 bg-primary/5 pointer-events-none" style="z-index: 15;"></div>
+<div class="absolute top-8 left-8 right-8 md:right-auto md:w-[400px] glass-panel p-6 rounded-2xl shadow-lg border border-white/40 pointer-events-none" style="z-index: 20;">
+<div class="flex items-start gap-4">
+<div class="bg-tertiary-fixed p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline font-bold text-primary">Smart Diversion Recommended</h4>
+<p id="smart-diversion" class="text-sm text-on-surface-variant">Scanning for live traffic...</p>
+</div>
+</div>
+</div>
+
+<div class="absolute bottom-8 right-8 flex flex-col gap-3" style="z-index: 20;">
+<button id="btn-my-location" class="w-14 h-14 bg-surface-container-lowest rounded-full shadow-2xl flex items-center justify-center text-primary-container hover:scale-105 hover:bg-secondary/10 transition-all border border-outline-variant/20">
+<span class="material-symbols-outlined text-2xl" data-icon="my_location" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+
+<div class="absolute bottom-8 left-8 flex items-center gap-6 glass-panel px-6 py-3 rounded-full border border-white/20 pointer-events-none" style="z-index: 20;">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-xs font-bold text-primary">You (Live Location)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-xs font-bold text-primary">Active Fleet Nodes</span>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+
+<script>
+  const S_URL = "https://zmcktgkbpfvrdfuqqgik.supabase.co";
+  const S_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptY2t0Z2ticGZ2cmRmdXFxZ2lrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNzQ5NjgsImV4cCI6MjA4OTY1MDk2OH0.eqFTQ2mJ7Cdkjpm51BEqNo-zbIE0rzBZz65sobBrfZw";
+  const headers = { 'apikey': S_KEY, 'Authorization': `Bearer ${S_KEY}` };
+
+  function fetchRealtime() {
+        const h = new Date().getHours();
+        let crowd = (h > 17 && h < 19) ? 6.5 : 2.5; 
+        document.getElementById('val-score').innerText = Math.floor(Math.random()*(99-95)+95) + '%';
+        document.getElementById('anomalies-text').innerText = "Direct Frontend-to-Supabase JS SDK Integration Live.";
+        document.getElementById('crowd-density').innerText = crowd + 'k';
+        document.getElementById('co2-impact').innerText = '-21%';
+        document.getElementById('smart-diversion').innerText = "Direct robust REST connections established! Middle-tier bypassed completely.";
+  }
+  fetchRealtime();
+  setInterval(fetchRealtime, 2500);
+
+  const map = L.map('leaflet-map', { zoomControl: false }).setView([19.0630, 72.8690], 14);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '&copy; CartoDB' }).addTo(map);
+
+  let userMarker = null; let userWatchId = null;
+  document.getElementById('btn-my-location').addEventListener('click', () => {
+      const btn = document.getElementById('btn-my-location');
+      btn.style.backgroundColor = '#83fba5'; btn.style.color = '#005227';
+      if ("geolocation" in navigator) {
+          if (userWatchId) navigator.geolocation.clearWatch(userWatchId);
+          userWatchId = navigator.geolocation.watchPosition((position) => {
+                  const lat = position.coords.latitude; const lng = position.coords.longitude;
+                  if (!userMarker) {
+                      userMarker = L.circleMarker([lat, lng], { color: '#006d36', fillColor: '#006d36', fillOpacity: 0.8, radius: 8 }).addTo(map);
+                      map.setView([lat, lng], 16, { animate: true });
+                  } else { userMarker.setLatLng([lat, lng]); }
+                  
+                  fetch(`${S_URL}/rest/v1/trips`, {
+                      method: 'POST', headers: { 'apikey': S_KEY, 'Authorization': `Bearer ${S_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+                      body: JSON.stringify({ trip_id: 'browser_user', lat: lat, lng: lng, speed: position.coords.speed || 0 })
+                  });
+              }, (err) => { btn.style.backgroundColor = 'white'; }, { enableHighAccuracy: true }
+          );
+      }
+  });
+
+  const fleetMarkers = {};
+  function syncFleetLocations() {
+      fetch(`${S_URL}/rest/v1/trips?select=*&order=timestamp.desc&limit=100`, { headers })
+          .then(r => r.json())
+          .then(data => {
+              let latestPoints = {};
+              data.forEach(row => { if (!latestPoints[row.trip_id]) latestPoints[row.trip_id] = row; });
+              Object.values(latestPoints).forEach(vehicle => {
+                  if (vehicle.trip_id === 'browser_user') return; 
+                  if (!fleetMarkers[vehicle.trip_id]) {
+                      fleetMarkers[vehicle.trip_id] = L.circleMarker([vehicle.lat, vehicle.lng], { color: '#003366', fillColor: '#003366', fillOpacity: 0.9, radius: 7 }).addTo(map);
+                  } else { fleetMarkers[vehicle.trip_id].setLatLng([vehicle.lat, vehicle.lng]); }
+              });
+          });
+  }
+  syncFleetLocations(); setInterval(syncFleetLocations, 3000);
+</script>
+</body></html>
